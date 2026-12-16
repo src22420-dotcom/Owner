@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>RAJ UNIVERSAL OWNER CENTER — Modular 3D Command OS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2268%%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2258%22 font-weight=%22900%22>👑</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <link rel="stylesheet" href="css/owner-3d.css">
+</head>
+<body>
+
+  <!-- TOAST STACK -->
+  <div id="ownerToastStack" class="fixed top-4 right-4 z-[999] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- FULL-SCREEN SLIDE STACK VIEWPORT -->
+  <div id="slideViewport"></div>
+
+  <!-- 2-STEP CRITICAL ACTION CONFIRMATION GATE (RULE 4) -->
+  <div id="criticalConfirmGate" class="gate-backdrop">
+    <div class="card-3d max-w-sm w-full space-y-3.5 text-center border-rose-500/50">
+      <div class="text-4xl">🛡️</div>
+      <h3 id="cfTitle" class="font-black text-base text-white m-0">Confirm Action</h3>
+      <p id="cfMsg" class="text-xs text-slate-300 font-semibold leading-relaxed m-0"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="OwnerUI.closeConfirm()" class="btn-3d b-slate flex-1 py-2.5">Cancel</button>
+        <button id="cfOkBtn" onclick="OwnerUI.runConfirmedAction()" class="btn-3d b-rose flex-1 py-2.5">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE / DEMO CONNECTION MODAL -->
+  <div id="liveConnectGate" class="gate-backdrop">
+    <div class="card-3d max-w-md w-full space-y-3.5 border-sky-500/50">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-base text-sky-300 m-0">🔌 Live Backend Connection</h3>
+        <button onclick="OwnerUI.closeModeConnectGate()" class="btn-3d b-slate py-1 px-2.5 text-xs">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-400 font-semibold m-0">Apna Admin Master Key daal kar live Sky Backend + HP11 + Cloudflare Vault se sync karein, ya Demo Mode mein sabhi slides test karein.</p>
+      <div class="space-y-2 text-xs">
+        <div><label class="font-bold text-slate-300">Sky Edge Backend URL</label><input id="liveSkyUrl" type="text" class="inp-3d mt-1"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="font-bold text-slate-300">Coaching Slug</label><input id="liveSlug" type="text" class="inp-3d mt-1"></div>
+          <div><label class="font-bold text-slate-300">Admin Master Key</label><input id="liveAdminKey" type="password" placeholder="ADMIN_MASTER_KEY" class="inp-3d mt-1"></div>
+        </div>
+        <div><label class="font-bold text-emerald-300">HP11 Profile Hub URL</label><input id="liveHp11Url" type="text" class="inp-3d mt-1"></div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="OwnerUI.switchToDemoMode()" class="btn-3d b-amber py-2.5 px-3 text-xs">🧪 Demo Mode</button>
+        <button onclick="OwnerUI.saveLiveConnection()" class="btn-3d b-green flex-1 py-2.5 text-xs">🟢 Connect Live & Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE ENGINE -->
+  <script src="core/config.js"></script>
+  <script src="core/crypto-api.js"></script>
+  <script src="core/state-store.js"></script>
+  <script src="core/slide-router.js"></script>
+  <script src="core/ui-kit.js"></script>
+
+  <!-- PLUGGABLE FEATURE MODULES (AAGE NAYE MODULES BAS YAHAN ADD KARTE JANA HAI) -->
+  <script src="modules/mod-dashboard.js"></script>
+  <script src="modules/mod-utr.js"></script>
+  <script src="modules/mod-users.js"></script>
+  <script src="modules/mod-coaching.js"></script>
+  <script src="modules/mod-infra.js"></script>
+  <script src="modules/mod-creator.js"></script>
+
+  <script>
+    (async function bootOwnerCenter() {
+      if (window.OwnerStore.state.mode === "live" && window.OwnerAPI.getAdminKey()) {
+        await window.OwnerStore.syncFromLiveBackends();
+      }
+      window.SlideRouter.goHome();
+    })();
+  </script>
+</body>
+</html>
