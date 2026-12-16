@@ -53,6 +53,16 @@
         }
       });
 
+      (st.platforms || []).forEach(pl => {
+        if (`${pl.name} ${pl.id} ${pl.category} ${pl.connection.baseUrl}`.toLowerCase().includes(term)) {
+          hits.push({
+            tag: "🧩 PLATFORM", cls: "bg-purple-500/20 text-purple-300",
+            title: pl.name, sub: `${pl.connection.baseUrl} • ${pl.endpoints.length} Endpoints`,
+            action: `SlideRouter.open('platform_workspace', { platformId: '${esc(pl.id)}' })`
+          });
+        }
+      });
+
       box.classList.remove("hidden");
       box.innerHTML = hits.length
         ? hits.slice(0, 8).map(h => `
@@ -106,7 +116,7 @@
 
   window.SlideRouter.register("dashboard", {
     title: "RAJ UNIVERSAL OWNER CENTER",
-    subtitle: "Central Command Cockpit • Modular v1.0",
+    subtitle: "Central Command Cockpit • Modular v2.0",
     headerRight() {
       const st = window.OwnerStore.state;
       const is2d = document.body.classList.contains("lite-2d");
@@ -149,10 +159,11 @@
           <div id="dashGlobalSearchResults" class="hidden space-y-2"></div>
         </div>
 
-        <!-- ZONE 3: QUICK CREATE BAR (NEW COACHING / NEW SERVER-PLATFORM) -->
-        <div class="grid grid-cols-2 gap-3">
+        <!-- ZONE 3: QUICK CREATE & MODULE 41 STUDIO BAR -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           <button onclick="SlideRouter.open('creator_studio', { tab: 'coaching' })" class="btn-3d b-blue py-3 text-xs sm:text-sm">➕ New Coaching</button>
-          <button onclick="SlideRouter.open('creator_studio', { tab: 'platform' })" class="btn-3d b-purple py-3 text-xs sm:text-sm">⚡ New Server / API</button>
+          <button onclick="SlideRouter.open('platforms_registry')" class="btn-3d b-purple py-3 text-xs sm:text-sm">🧩 Platform Creator (M41)</button>
+          <button onclick="SlideRouter.open('finance_hub')" class="btn-3d b-green py-3 text-xs sm:text-sm col-span-2 sm:col-span-1">🏦 Dual UPI / Coupons / Codes</button>
         </div>
 
         <!-- ZONE 4: 6 CORE INFRASTRUCTURE 3D FOLDERS (EACH OPENS FULL-SCREEN SLIDE) -->
@@ -223,9 +234,9 @@
             <div class="ico-3d g-amber">💳</div>
           </div>
 
-          <div onclick="SlideRouter.open('utr_list', { filter: 'ALL' })" class="card-3d clickable border-emerald-500/40 flex items-center justify-between gap-3">
+          <div onclick="SlideRouter.open('finance_hub')" class="card-3d clickable border-emerald-500/40 flex items-center justify-between gap-3">
             <div>
-              <div class="text-[10px] font-black text-emerald-300 uppercase">💰 TOTAL REVENUE</div>
+              <div class="text-[10px] font-black text-emerald-300 uppercase">💰 FINANCE & REVENUE</div>
               <div class="text-2xl font-black text-emerald-400 mt-0.5">₹ ${st.revenue.total.toLocaleString("en-IN")}</div>
               <div class="text-[10.5px] text-slate-400 font-bold mt-0.5">Today: ₹${st.revenue.today.toLocaleString("en-IN")}</div>
             </div>
